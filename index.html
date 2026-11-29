@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d1c">
+  <meta name="description" content="SLX MUSIC — your playlists in one place.">
+  <title>SLX MUSIC</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SLX MUSIC home"><span class="brand-mark">♫</span><span>SLX <b>MUSIC</b></span></a>
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR SOUND. YOUR SPACE.</p>
+        <h1>Music, all<br><span>in one place.</span></h1>
+        <p class="sub">Your shared playlists and featured video, collected in one simple player.</p>
+        <a class="jump-link" href="#library">Explore library <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="disc disc-one"></div><div class="disc disc-two"></div>
+        <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="music-note">♫</div>
+      </div>
+    </section>
+
+    <section class="player-section" id="player">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOW PLAYING</p><h2 id="nowTitle">Choose a playlist</h2></div>
+        <span class="live-dot">PLAYER</span>
+      </div>
+      <div class="player-frame">
+        <div id="playerPlaceholder" class="player-placeholder">
+          <div class="play-symbol">▶</div>
+          <p>Select a playlist below to load it here.</p>
+          <small>YouTube playback requires an internet connection.</small>
+        </div>
+        <iframe id="youtubePlayer" title="YouTube music player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      </div>
+      <p class="player-note">Playback is provided by YouTube. Some playlists or videos may not allow embedded playback; use “Open on YouTube” if that happens.</p>
+      <a id="openYoutube" class="youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener" hidden>Open on YouTube ↗</a>
+    </section>
+
+    <section class="library" id="library">
+      <div class="section-heading library-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h2>My playlists</h2></div>
+        <span id="countLabel" class="count-label">8 collections</span>
+      </div>
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your music..." autocomplete="off"></label>
+      <div id="playlistGrid" class="playlist-grid"></div>
+      <p id="emptyState" class="empty-state" hidden>No matching playlists found.</p>
+    </section>
+
+    <section class="featured">
+      <div><p class="eyebrow">FEATURED VIDEO</p><h2>One video to start with</h2><p>Your submitted YouTube video is saved here.</p></div>
+      <button id="featuredBtn" class="featured-btn">Play featured video <span>▶</span></button>
+    </section>
+  </main>
+
+  <footer><span>♫ SLX MUSIC</span><span>Made for your music</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

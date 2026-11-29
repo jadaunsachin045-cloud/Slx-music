@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: slx-music
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
